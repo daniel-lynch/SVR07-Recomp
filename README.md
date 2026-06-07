@@ -48,18 +48,20 @@ A USA/Canada disc is recommended. Region-free or other regional releases are unt
 
 ## Installation
 
-1. Download the latest `svr07.exe` from the [Releases page](https://github.com/HollywoodAkeem/SVR07-Recomp/releases).
+1. Download the latest release binary for your platform:
+   - **Windows:** `svr07.exe` from the [upstream releases page](https://github.com/HollywoodAkeem/SVR07-Recomp/releases)
+   - **Linux:** `svr07` from the [releases page](https://github.com/daniel-lynch/SVR07-Recomp/releases)
 2. Rip your own copy of *WWE SmackDown vs. Raw 2007* and extract its files.
 3. Set up the directory layout below.
 
 ```
 svr07/
-├── svr07.exe
+├── svr07  (or svr07.exe on Windows)
 └── assets/
     └── [extracted WWE SVR 2007 files]
 ```
 
-4. Run `svr07.exe`.
+4. Run the binary.
 
 ---
 

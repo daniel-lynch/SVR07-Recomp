@@ -4,7 +4,7 @@
 
 # SVR07-Recomp
 
-A static recompilation of **WWE SmackDown vs. Raw 2007** (Xbox 360) that runs natively on Windows.
+A static recompilation of **WWE SmackDown vs. Raw 2007** (Xbox 360) that runs natively on Windows and Linux.
 
 Built on top of [RexGlue](https://github.com/HollywoodAkeem/rexglue-sdk-yukes), an Xbox 360 PPC-to-x64 recompilation runtime.
 
@@ -39,8 +39,7 @@ Recent fixes:
 
 ## Requirements
 
-- **Windows 10 or 11 (x64)**
-- **DirectX 12 capable GPU** (driver must support D3D12)
+- **Windows 10 or 11 (x64)** with a DirectX 12 capable GPU, **or Linux (x64)** with a Vulkan capable GPU
 - **A legally-owned retail copy of WWE SmackDown vs. Raw 2007 for Xbox 360.** This project does **not** distribute any game assets — you must supply your own.
 
 A USA/Canada disc is recommended. Region-free or other regional releases are untested and may not work.
@@ -106,6 +105,51 @@ This is involved. If you just want to play, grab the release binary instead.
 4. The output binary will land in `out/build/win-amd64-relwithdebinfo/`.
 
 Available presets: `win-amd64-debug`, `win-amd64-relwithdebinfo`, `win-amd64-release`.
+
+### Linux
+
+**Prerequisites (Ubuntu 24.04; adjust for your distro):**
+
+```bash
+sudo apt install clang-20 lld-20 cmake ninja-build \
+                 libvulkan-dev vulkan-tools glslang-tools spirv-tools \
+                 libgtk-3-dev libx11-xcb-dev pkg-config
+```
+
+**Steps:**
+
+1. Clone this repo and the matching RexGlue fork side by side:
+
+   ```bash
+   git clone https://github.com/HollywoodAkeem/SVR07-Recomp.git svr07
+   git clone --recurse-submodules https://github.com/HollywoodAkeem/rexglue-sdk-yukes.git rexglue-sdk
+   ```
+
+   You **must** use the `rexglue-sdk-yukes` fork — upstream RexGlue is missing fixes this game depends on.
+
+2. Configure and build RexGlue first, then run its install step. The Vulkan backend is selected automatically on Linux.
+
+   ```bash
+   cd rexglue-sdk
+   cmake --preset linux-amd64 \
+         -DCMAKE_C_COMPILER=clang-20 \
+         -DCMAKE_CXX_COMPILER=clang++-20 \
+         -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON
+   cmake --build out/build/linux-amd64 --target install --config Release -j"$(nproc)"
+   ```
+
+3. Configure and build SVR07-Recomp:
+
+   ```bash
+   cd ../svr07
+   cmake --preset linux-amd64-release \
+         -DCMAKE_PREFIX_PATH="$(pwd)/../rexglue-sdk/out/install/linux-amd64"
+   cmake --build --preset linux-amd64-release -j"$(nproc)"
+   ```
+
+4. The output binary will land in `out/build/linux-amd64-release/`. Symlink your `assets/` folder next to it and run `./svr07`.
+
+Available presets: `linux-amd64-debug`, `linux-amd64-relwithdebinfo`, `linux-amd64-release`.
 
 ---
 

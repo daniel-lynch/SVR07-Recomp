@@ -22,8 +22,8 @@ class Svr07App : public rex::ReXApp {
     // paths.game_data_root already points to your assets folder.
 
     // Point UPDATE: to a separate folder containing the title update files.
-    paths.update_data_root =
-        std::filesystem::path(R"(\assets\1_update)");
+    if (std::filesystem::exists("assets/1_update"))
+      paths.update_data_root = std::filesystem::path("assets/1_update");
 
     // Optional: point cache to a custom directory.
     // paths.cache_data_root =
